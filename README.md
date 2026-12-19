@@ -1,54 +1,23 @@
-# JARVIS Personal AI Assistant
+# NEON RUNNER 3D — Source Code
 
-A simple Python desktop chat assistant powered by Google's Gemini API.
+A mobile-friendly 3D endless running game built with Three.js.
 
-## Security first
-The API key you previously pasted into chat may be exposed. Revoke that key in Google AI Studio and create a new one. Do not put the key directly in `main.py`, upload `.env` to GitHub, or share screenshots containing it.
+## Run it
+1. Extract the ZIP.
+2. Open `index.html` in a modern browser with internet access (Three.js and fonts load from CDNs).
+3. If your browser blocks ES modules from `file://`, run a local server from this folder:
+   - Python: `python -m http.server 8000`
+   - Then open `http://localhost:8000`
 
-## Requirements
-- Python 3.10 or newer
-- Internet connection
-- A Gemini API key from Google AI Studio
+## Controls
+- Keyboard: Left/Right arrows or A/D to change lanes, Up/Space to jump, Down to slide.
+- Touchscreen: swipe left/right/up/down. Tap to jump.
+- Avoid obstacles and collect glowing energy rings.
 
-## Setup
-
-### Windows
-1. Install Python from https://www.python.org/downloads/ (enable “Add Python to PATH”).
-2. Extract this project folder.
-3. Open Command Prompt in the folder.
-4. Create a virtual environment and install dependencies:
-
-   ```bat
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-
-5. Copy `.env.example` to a new file named `.env`.
-6. Open `.env` and replace the placeholder with your NEW key:
-
-   ```text
-   GEMINI_API_KEY=your_new_key_here
-   ```
-
-7. Run the app:
-
-   ```bat
-   python main.py
-   ```
-
-### macOS / Linux
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-# Edit .env and add your new key
-python main.py
-```
+## Character model file
+`assets/Survival_Character.blend` is the Blender file supplied with the request. This browser demo currently uses a procedural Three.js runner so it works immediately without needing a Blender conversion step. To use the supplied character in-game, open it in Blender and export it as a `.glb`, then load that GLB with Three.js `GLTFLoader` and replace the procedural character setup in `game.js`.
 
 ## Notes
-- This is a text-chat desktop starter. It does not yet include voice input/output, wake-word detection, or desktop command execution.
-- Conversation history is kept in memory for the current app session only.
-- Never execute arbitrary commands suggested by an AI without reviewing them.
-- If you see a model or quota error, check current model availability and usage in Google AI Studio.
+- This is source code, not a compiled Android APK.
+- Best score is stored locally in the browser.
+- Performance varies by device. On phones, close other tabs/apps for smoother gameplay.
